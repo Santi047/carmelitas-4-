@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Iglesia Católica — Nuestro Monasterio</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#ffffff; --fg:#111827; --accent:#7846e6;
+  --card:rgba(255,255,255,0.55); --radius:22px; --shadow:0 10px 35px rgba(0,0,0,0.10);
+  --blur:16px;
+  --texture:url("https://www.transparenttextures.com/patterns/white-wall.png");
+  --hero-img:url("img/carmelo.jpg");
+  --hero-overlay:linear-gradient(rgba(15,15,25,0.55), rgba(15,15,25,0.50));
+}
+body[data-theme="dark"] {
+  --bg:#0d111a; --fg:#e6eaf1; --accent:#a98bff;
+  --card:rgba(20,22,35,0.45); --shadow:0 10px 35px rgba(0,0,0,0.55);
+  --texture:url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+  --hero-overlay:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.55));
+}
+html, body {
+  margin:0; padding:0; font-family:Inter, sans-serif;
+  background:var(--bg); color:var(--fg);
+  line-height:1.7;
+  background-image:var(--texture);
+  transition:background .4s ease, color .4s ease;
+  scroll-behavior:smooth;
+}
+header{
+  position:fixed; top:0; left:0; right:0; height:80px;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0 30px; background:var(--card); backdrop-filter:blur(var(--blur));
+  box-shadow:var(--shadow); z-index:1000; transition:0.4s ease;
+}
+.brand{display:flex;align-items:center;gap:16px;font-family:"EB Garamond",serif;font-size:19px;}
+.brand img{height:52px;width:52px;border-radius:14px;object-fit:cover;box-shadow:var(--shadow);} 
+nav{display:flex;gap:12px;align-items:center;}
+nav a button,#themeToggle{padding:10px 16px;background:transparent;border:0;border-radius:12px;font-weight:600;color:var(--fg);cursor:pointer;transition:0.3s;}
+nav a button:hover,#themeToggle:hover{background:rgba(0,0,0,0.06);} 
+#menuToggle{display:none;font-size:32px;cursor:pointer;background:transparent;border:0;color:var(--fg);} 
+.mobileMenu{position:fixed;top:0;right:-75%;width:70%;height:100%;background:var(--card);backdrop-filter:blur(var(--blur));box-shadow:-5px 0 25px rgba(0,0,0,0.25);display:flex;flex-direction:column;padding:90px 30px;gap:20px;transition:right .35s ease;z-index:999;}
+.mobileMenu.show{right:0;}
+.mobileMenu a button,#themeToggleMobile{width:100%;text-align:left;background:transparent;border:0;padding:12px;border-radius:14px;font-size:18px;color:var(--fg);} 
+.mobileMenu a button:hover{background:rgba(0,0,0,0.06);} 
+@media(max-width:900px){nav{display:none;}#menuToggle{display:block;}}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:150px 24px 80px;background:var(--hero-overlay),var(--hero-img);background-size:cover;background-position:center;text-align:center;color:white;transition:0.4s ease;}
+.container{width:100%;max-width:1200px;margin:auto;}
+.card{background:var(--card);backdrop-filter:blur(var(--blur));padding:40px;border-radius:var(--radius);box-shadow:var(--shadow);color:var(--fg);transition:0.3s;}
+.card:hover{transform:translateY(-4px);} 
+.hero img{width:100%;max-height:350px;object-fit:cover;border-radius:var(--radius);margin:24px 0;box-shadow:var(--shadow);} 
+.hero h1{color:white;font-size:48px;margin-bottom:10px;} 
+section{padding:120px 20px;position:relative;} 
+.parallax-bg{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(123,63,228,0.10),rgba(123,63,228,0.02));z-index:-1;} 
+footer{padding:70px 18px;background:#111;color:#eee;text-align:center;margin-top:50px;} 
+[data-reveal]{opacity:0;transform:translateY(60px);transition:all 0.9s ease;} 
+[data-reveal].visible{opacity:1;transform:translateY(0);} 
+</style>
+</head>
+
+<body data-theme="light">
+<header>
+  <div class="brand">
+    <img src="img/carmelitas.png">
+    <div><strong>Monasterio Tradicional</strong><br><span style="font-size:14px;opacity:.8">Oración, silencio y pobreza</span></div>
+  </div>
+  <button id="menuToggle">☰</button>
+  <div class="mobileMenu" id="mobileMenu">
+    <a href="index.html"><button>Inicio</button></a>
+    <a href="comunidad.html"><button>Nuestra Comunidad</button></a>
+    <a href="vocaciones.html"><button>Vocaciones</button></a>
+    <a href="monasterio.html"><button style="background:rgba(0,0,0,0.06)">Nuestro Monasterio</button></a>
+    <a href="donaciones.html"><button>Donaciones</button></a>
+    <a href="contacto.html"><button>Contacto</button></a>
+    <button id="themeToggleMobile">Cambiar tema</button>
+  </div>
+  <nav>
+    <a href="index.html"><button>Inicio</button></a>
+    <a href="comunidad.html"><button>Nuestra Comunidad</button></a>
+    <a href="vocaciones.html"><button>Vocaciones</button></a>
+    <a href="monasterio.html"><button style="background:rgba(0,0,0,0.08)">Nuestro Monasterio</button></a>
+    <a href="donaciones.html"><button>Donaciones</button></a>
+    <a href="contacto.html"><button>Contacto</button></a>
+    <button id="themeToggle">🌙</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="card" data-reveal>
+      <h1>Nuestro Monasterio</h1>
+      <p>“ZELO ZELATUS SUM PRO DOMINO DEO EXCERCI  TUUM”</p>
+      <img src="img/28.jpg">
+      <p style="margin-top:22px;">El monasterio es un pequeño cielo en la tierra: un lugar donde Dios es amado sobre todas las cosas.</p>
+      <p style="margin-top:14px;">Aquí las Carmelitas viven en silencio, comunión y contemplación, abrazando la misión de orar por toda la Iglesia.</p>
+    </div>
+  </div>
+</section>
+
+<section id="historia">
+  <div class="parallax-bg"></div>
+  <div class="container" data-reveal>
+    <h2>Historia del Monasterio</h2>
+    <div class="card" style="margin-top:40px;">
+      <p>Nuestro monasterio nació del deseo profundo de varias hermanas de vivir la Regla Primitiva del Carmelo en toda su pureza. Fundado en oración y pobreza, se ha convertido en un faro espiritual para quienes buscan a Dios en silencio.</p>
+      <p>Cada rincón del monasterio habla de fidelidad: la capilla, el coro, los claustros y la huerta son espacios donde la comunidad se encuentra con el Señor día a día.</p>
+    </div>
+  </div>
+</section>
+
+<div class="container" data-reveal>
+    <h2>COMUNIDAD — HORARIO</h2>
+
+    <div class="card" style="margin-top:40px;">
+      <ul>
+        <li>4:45 am — Despierto</li>
+        <li>5:00 am — Oración</li>
+        <li>6:00 am — Ángelus, Laudes, Prima</li>
+
+        <li><strong>Santo Rosario</strong></li>
+
+        <li>7:00 am — Santa Misa</li>
+        <li>8:00 am — Desayuno, celda</li>
+        <li>9:00 am — Tercia, trabajo</li>
+        <li>12:00 pm — Sexta, almuerzo</li>
+        <li>1:00 pm — Recreación</li>
+        <li>2:00 pm — Recogimiento en la celda</li>
+        <li>3:00 pm — Nona, lectura espiritual</li>
+        <li>4:00 pm — Trabajo</li>
+        <li>5:00 pm — Vísperas, oración</li>
+        <li>6:30 pm — Cena / Colación</li>
+        <li>7:00 pm — Recreación</li>
+        <li>8:00 pm — Completas, tiempo libre</li>
+        <li>9:00 pm — Maitines, visita al Santísimo</li>
+        <li>10:30 pm — Gran Silencio</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Comunidad Carmelita</footer>
+
+<script>
+const themeToggle=document.getElementById("themeToggle");
+const themeToggleMobile=document.getElementById("themeToggleMobile");
+function applyTheme(t){document.body.setAttribute("data-theme",t);localStorage.setItem("theme",t);themeToggle.textContent=t==="dark"?"☀️":"🌙";}
+applyTheme(localStorage.getItem("theme")||"light");
+themeToggle.onclick=()=>applyTheme(document.body.getAttribute("data-theme")==="dark"?"light":"dark");
+themeToggleMobile.onclick=themeToggle.onclick;
+const menuToggle=document.getElementById("menuToggle");
+const mobileMenu=document.getElementById("mobileMenu");
+menuToggle.onclick=()=>mobileMenu.classList.toggle("show");
+const revealEls=document.querySelectorAll('[data-reveal]');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{ if(entry.isIntersecting){entry.target.classList.add('visible');}});
+},{threshold:0.2});
+revealEls.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
